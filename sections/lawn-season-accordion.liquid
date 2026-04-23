@@ -1,0 +1,330 @@
+{% comment %}
+  Section: lawn-season-accordion.liquid
+
+  A collapsible seasonal section that holds a single auto-column row of product blocks.
+  - Accordion title background is set via image picker
+  - One implicit row — columns adjust automatically based on how many blocks are added
+  - Block types: product_plan, banner_ad
+{% endcomment %}
+
+{% assign season_id = 'season-' | append: section.id %}
+
+{%- comment -%} Detect current season server-side {%- endcomment -%}
+{% assign current_month = 'now' | date: '%-m' | plus: 0 %}
+{% assign auto_season = 'spring' %}
+{% if current_month >= 3 and current_month <= 5 %}
+  {% assign auto_season = 'spring' %}
+{% elsif current_month >= 6 and current_month <= 8 %}
+  {% assign auto_season = 'summer' %}
+{% elsif current_month >= 9 and current_month <= 11 %}
+  {% assign auto_season = 'fall' %}
+{% else %}
+  {% assign auto_season = 'winter' %}
+{% endif %}
+
+{% assign is_current_season = false %}
+{% if section.settings.season == auto_season %}
+  {% assign is_current_season = true %}
+{% endif %}
+
+{% assign open_by_default = section.settings.open_by_default %}
+
+<div
+  class="lawn-season{% if open_by_default or is_current_season %} lawn-season--open{% endif %}"
+  id="{{ season_id }}"
+  data-season="{{ section.settings.season }}"
+>
+  <button
+    class="lawn-season__trigger"
+    aria-expanded="{% if open_by_default or is_current_season %}true{% else %}false{% endif %}"
+    aria-controls="{{ season_id }}-body"
+    {% if section.settings.header_image != blank %}
+      style="background-image: url('{{ section.settings.header_image | img_url: '2000x' }}');"
+    {% endif %}
+  >
+    <span class="lawn-season__trigger-overlay"></span>
+    <span class="lawn-season__trigger-inner">
+      <span class="lawn-season__label">{{ section.settings.season_label }}</span>
+      <span class="lawn-season__chevron" aria-hidden="true">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M6 9L12 15L18 9" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </span>
+    </span>
+  </button>
+
+  <div
+    class="lawn-season__body"
+    id="{{ season_id }}-body"
+    role="region"
+    aria-labelledby="{{ season_id }}"
+  >
+    {% if section.settings.season_description != blank %}
+      <div class="lawn-season__description">
+        <p>{{ section.settings.season_description }}</p>
+      </div>
+    {% endif %}
+
+    {% assign block_count = section.blocks | size %}
+
+    {% if block_count > 0 %}
+      <div class="lawn-season__row" style="--col-count: {{ block_count }};">
+        {% for block in section.blocks %}
+          {% if block.type == 'product_plan' %}
+            <div class="lawn-season__col" {{ block.shopify_attributes }}>
+              {% render 'block-product-plan', block: block %}
+            </div>
+          {% elsif block.type == 'banner_ad' %}
+            <div class="lawn-season__col lawn-season__col--banner" {{ block.shopify_attributes }}>
+              {% render 'block-banner-ad', block: block %}
+            </div>
+          {% endif %}
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="lawn-season__empty">
+        <p>Add Product Plan or Banner Ad blocks in the theme editor to populate this season.</p>
+      </div>
+    {% endif %}
+
+  </div>
+</div>
+
+<style>
+  .lawn-season {
+    border-bottom: 2px solid #e0e8d8;
+    overflow: hidden;
+  }
+
+  .lawn-season__trigger {
+    display: block;
+    width: 100%;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    background-color: #3a7d1e;
+    background-size: cover;
+    background-position: center;
+    text-align: left;
+    position: relative;
+  }
+
+  .lawn-season[data-season="spring"] .lawn-season__trigger { background-color: #3a7d1e; }
+  .lawn-season[data-season="summer"] .lawn-season__trigger { background-color: #1a6b3c; }
+  .lawn-season[data-season="fall"]   .lawn-season__trigger { background-color: #7a4a1a; }
+  .lawn-season[data-season="winter"] .lawn-season__trigger { background-color: #2a4a6b; }
+
+  .lawn-season__trigger-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.35);
+    pointer-events: none;
+  }
+
+  .lawn-season__trigger-inner {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 80px;
+    padding: 20px 60px;
+  }
+
+  .lawn-season__label {
+    font-size: clamp(1.6rem, 4vw, 2.8rem);
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: #fff;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.4);
+  }
+
+  .lawn-season__chevron {
+    position: absolute;
+    right: 32px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #fff;
+    transition: transform 0.3s ease;
+    display: flex;
+    align-items: center;
+  }
+
+  .lawn-season--open .lawn-season__chevron {
+    transform: translateY(-50%) rotate(180deg);
+  }
+
+  .lawn-season__body {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+    background: #fff;
+  }
+
+  .lawn-season--open .lawn-season__body {
+    max-height: 9999px;
+  }
+
+  .lawn-season__description {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 32px 40px 16px;
+    font-size: 0.95rem;
+    line-height: 1.7;
+    color: #444;
+  }
+
+  .lawn-season__row {
+    display: grid;
+    grid-template-columns: repeat(var(--col-count, 3), 1fr);
+    gap: 24px;
+    padding: 24px 40px 40px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  @media (max-width: 900px) {
+    .lawn-season__row { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  @media (max-width: 560px) {
+    .lawn-season__row {
+      grid-template-columns: 1fr;
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+    .lawn-season__description {
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+  }
+
+  .lawn-season__empty {
+    padding: 40px;
+    text-align: center;
+    color: #aaa;
+    font-style: italic;
+  }
+</style>
+
+<script>
+  (function() {
+    var trigger = document.querySelector('#{{ season_id }} .lawn-season__trigger');
+    if (!trigger) return;
+    trigger.addEventListener('click', function() {
+      var section = document.getElementById('{{ season_id }}');
+      var isOpen = section.classList.toggle('lawn-season--open');
+      trigger.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    });
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Season Accordion",
+  "tag": "section",
+  "class": "section-lawn-season",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "header_image",
+      "label": "Accordion Header Background Image",
+      "info": "Background image for the season title bar. A dark overlay is applied automatically for text legibility. Falls back to a solid season color if left blank."
+    },
+    {
+      "type": "select",
+      "id": "season",
+      "label": "Season",
+      "options": [
+        { "value": "spring", "label": "Spring" },
+        { "value": "summer", "label": "Summer" },
+        { "value": "fall",   "label": "Fall"   },
+        { "value": "winter", "label": "Winter" }
+      ],
+      "default": "spring"
+    },
+    {
+      "type": "text",
+      "id": "season_label",
+      "label": "Season Label (display name)",
+      "default": "Spring"
+    },
+    {
+      "type": "textarea",
+      "id": "season_description",
+      "label": "Season Description",
+      "info": "Introductory paragraph shown at the top of this season's panel."
+    },
+    {
+      "type": "checkbox",
+      "id": "open_by_default",
+      "label": "Open by default",
+      "default": false,
+      "info": "Forces this accordion open on page load. Enable for the current season."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "product_plan",
+      "name": "Product Plan Block",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "product_image",
+          "label": "Product Image",
+          "info": "Main square product image (bag, bottle, etc.)"
+        },
+        {
+          "type": "inline_richtext",
+          "id": "description",
+          "label": "Description Text",
+          "info": "Supports bold and italic inline formatting."
+        },
+        {
+          "type": "image_picker",
+          "id": "calendar_image",
+          "label": "Calendar Image",
+          "info": "Image displayed in the calendar area at the bottom of the card."
+        }
+      ]
+    },
+    {
+      "type": "banner_ad",
+      "name": "Banner Ad Block",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "banner_image",
+          "label": "Banner Image",
+          "info": "Full banner image. Recommended size: 600×800px. The entire image links to the URL below."
+        },
+        {
+          "type": "url",
+          "id": "button_link",
+          "label": "Link URL",
+          "info": "The banner image links to this URL when clicked."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Season Accordion – Spring",
+      "settings": { "season": "spring", "season_label": "Spring", "open_by_default": true }
+    },
+    {
+      "name": "Season Accordion – Summer",
+      "settings": { "season": "summer", "season_label": "Summer", "open_by_default": false }
+    },
+    {
+      "name": "Season Accordion – Fall",
+      "settings": { "season": "fall", "season_label": "Fall", "open_by_default": false }
+    },
+    {
+      "name": "Season Accordion – Winter",
+      "settings": { "season": "winter", "season_label": "Winter", "open_by_default": false }
+    }
+  ]
+}
+{% endschema %}

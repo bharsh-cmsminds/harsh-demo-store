@@ -1,0 +1,169 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "lawn_type_header": {
+      "type": "lawn-type-header",
+      "settings": {
+        "lawn_type_name": "Tall Fescue",
+        "hero_heading": "Tall Fescue Lawn Care Products"
+      }
+    },
+    "lawn_season_accordion_AgmLn3": {
+      "type": "lawn-season-accordion",
+      "blocks": {
+        "product_plan_GziTjr": {
+          "type": "product_plan",
+          "settings": {
+            "description": ""
+          }
+        },
+        "product_plan_DGg8tT": {
+          "type": "product_plan",
+          "settings": {
+            "description": ""
+          }
+        },
+        "product_plan_KjcJbq": {
+          "type": "product_plan",
+          "settings": {
+            "description": ""
+          }
+        },
+        "product_plan_q7Ua4y": {
+          "type": "product_plan",
+          "settings": {
+            "description": ""
+          }
+        },
+        "product_plan_j6GWny": {
+          "type": "product_plan",
+          "settings": {
+            "description": ""
+          }
+        }
+      },
+      "block_order": [
+        "product_plan_GziTjr",
+        "product_plan_DGg8tT",
+        "product_plan_KjcJbq",
+        "product_plan_q7Ua4y",
+        "product_plan_j6GWny"
+      ],
+      "name": "Season Accordion – Fall",
+      "settings": {
+        "season": "fall",
+        "season_label": "Fall",
+        "season_description": "",
+        "open_by_default": false
+      }
+    },
+    "lawn_season_accordion_CeWrUz": {
+      "type": "lawn-season-accordion",
+      "name": "Season Accordion – Spring",
+      "settings": {
+        "season": "spring",
+        "season_label": "Spring",
+        "season_description": "",
+        "open_by_default": true
+      }
+    },
+    "lawn_faq_TWQnFD": {
+      "type": "lawn-faq",
+      "blocks": {
+        "faq_item_JVbh8r": {
+          "type": "faq_item",
+          "settings": {
+            "question": "What is a Lawn Synergy lawn care plan?",
+            "answer": "A Lawn Synergy plan is a personalized DIY lawn care subscription. We ship the right fertilizer and lawn nutrients at the right time based on your grass type, lawn size, and local growing conditions—so you don't have to guess."
+          }
+        },
+        "faq_item_Uxin78": {
+          "type": "faq_item",
+          "settings": {
+            "question": "How does the subscription work?",
+            "answer": "After you enter your address and lawn size, we build a custom plan for your lawn. You'll receive up to 7 shipments per year, each timed to arrive before your next application window. Payments are processed at the time of shipment."
+          }
+        },
+        "faq_item_c8LEFi": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Can I cancel or pause my plan?",
+            "answer": "Yes. You can pause, skip, or cancel your plan at any time. There are no contracts or long-term commitments."
+          }
+        },
+        "faq_item_RYLwXD": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Will this work for my grass type?",
+            "answer": "Yes. We support common grass types including Bermuda, Zoysia, Centipede, Tall Fescue, Kentucky Bluegrass, and more. Your grass type determines which products and timing your plan uses."
+          }
+        },
+        "faq_item_mpHah7": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Do I need special equipment?",
+            "answer": "No. A standard broadcast spreader is all you need. We provide spreader settings and application guidance for each shipment."
+          }
+        },
+        "faq_item_KyCULh": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Will this kill weeds?",
+            "answer": "Your plan focuses on preventing weeds before they start and strengthening your lawn so it naturally crowds them out. Some shipments may include pre-emergents depending on the season. We do recommend adding weed control to your program to clean up existing weeds."
+          }
+        },
+        "faq_item_AqBg8p": {
+          "type": "faq_item",
+          "settings": {
+            "question": "How long does each application take?",
+            "answer": "Most applications take 15–30 minutes, depending on lawn size."
+          }
+        },
+        "faq_item_zEECCn": {
+          "type": "faq_item",
+          "settings": {
+            "question": "What can I expect after signing up?",
+            "answer": "We will build your plan within 2 business days and send you an email notifying you when and where you can access it. We will also have expected dates for your first delivery."
+          }
+        },
+        "faq_item_MHRBMU": {
+          "type": "faq_item",
+          "settings": {
+            "question": "What if I need more help?",
+            "answer": "With a subscription plan, you have direct access to our lawn experts. We take pride in our customer service. We're here for you. Contact us."
+          }
+        }
+      },
+      "block_order": [
+        "faq_item_JVbh8r",
+        "faq_item_Uxin78",
+        "faq_item_c8LEFi",
+        "faq_item_RYLwXD",
+        "faq_item_mpHah7",
+        "faq_item_KyCULh",
+        "faq_item_AqBg8p",
+        "faq_item_zEECCn",
+        "faq_item_MHRBMU"
+      ],
+      "name": "FAQ",
+      "settings": {
+        "heading": "FAQ",
+        "columns": "2"
+      }
+    }
+  },
+  "order": [
+    "lawn_type_header",
+    "lawn_season_accordion_AgmLn3",
+    "lawn_season_accordion_CeWrUz",
+    "lawn_faq_TWQnFD"
+  ]
+}

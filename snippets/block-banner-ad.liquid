@@ -1,0 +1,66 @@
+{% comment %}
+  Snippet: block-banner-ad.liquid
+  Renders a Banner Ad block inside a season row column.
+
+  Settings:
+    banner_image  — image_picker
+    button_link   — url  (entire image is a clickable link)
+{% endcomment %}
+
+{% if block.settings.button_link != blank %}
+  <a href="{{ block.settings.button_link }}" class="banner-ad-block" aria-label="Learn more">
+{% else %}
+  <div class="banner-ad-block">
+{% endif %}
+
+  {% if block.settings.banner_image != blank %}
+    <img
+      src="{{ block.settings.banner_image | img_url: '800x' }}"
+      alt="{{ block.settings.banner_image.alt | escape }}"
+      class="banner-ad-block__image"
+      loading="lazy"
+      width="800"
+    >
+  {% else %}
+    <div class="banner-ad-block__placeholder">
+      {{ 'lifestyle-1' | placeholder_svg_tag: 'placeholder-svg' }}
+    </div>
+  {% endif %}
+
+{% if block.settings.button_link != blank %}
+  </a>
+{% else %}
+  </div>
+{% endif %}
+
+<style>
+  .banner-ad-block {
+    display: block;
+    border-radius: 8px;
+    overflow: hidden;
+    height: 100%;
+    text-decoration: none;
+    transition: opacity 0.2s ease;
+  }
+
+  a.banner-ad-block:hover {
+    opacity: 0.9;
+  }
+
+  .banner-ad-block__image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .banner-ad-block__placeholder {
+    width: 100%;
+    height: 100%;
+    min-height: 260px;
+    background: #e8f0e0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+</style>

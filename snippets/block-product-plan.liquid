@@ -1,0 +1,123 @@
+{% comment %}
+  Snippet: block-product-plan.liquid
+  Renders a Product Plan card inside a season row column.
+
+  Settings:
+    product_image   — image_picker  (main product photo)
+    description     — inline_richtext
+    calendar_image  — image_picker  (calendar graphic shown at bottom of card)
+{% endcomment %}
+
+<div class="product-plan-block">
+
+  {% comment %} Product Image {% endcomment %}
+  <div class="product-plan-block__image-wrap">
+    {% if block.settings.product_image != blank %}
+      <img
+        src="{{ block.settings.product_image | img_url: '400x400', crop: 'center' }}"
+        alt="{{ block.settings.product_image.alt | escape }}"
+        class="product-plan-block__image"
+        loading="lazy"
+        width="400"
+        height="400"
+      >
+    {% else %}
+      <div class="product-plan-block__image product-plan-block__image--placeholder">
+        {{ 'product-1' | placeholder_svg_tag: 'placeholder-svg' }}
+      </div>
+    {% endif %}
+  </div>
+
+  {% comment %} Description {% endcomment %}
+  {% if block.settings.description != blank %}
+    <div class="product-plan-block__description">
+      {{ block.settings.description }}
+    </div>
+  {% endif %}
+
+  {% comment %} Calendar Image {% endcomment %}
+  {% if block.settings.calendar_image != blank %}
+    <div class="product-plan-block__calendar">
+      <img
+        src="{{ block.settings.calendar_image | img_url: '300x' }}"
+        alt="{{ block.settings.calendar_image.alt | default: 'Application schedule' | escape }}"
+        class="product-plan-block__calendar-img"
+        loading="lazy"
+        width="300"
+      >
+    </div>
+  {% endif %}
+
+</div>
+
+<style>
+  .product-plan-block {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: #fff;
+    border: 1px solid #e6ede0;
+    border-radius: 8px;
+    padding: 20px 16px 24px;
+    gap: 14px;
+    height: 100%;
+    box-sizing: border-box;
+  }
+
+  /* Product image */
+  .product-plan-block__image-wrap {
+    width: 100%;
+    max-width: 180px;
+    aspect-ratio: 1;
+    flex-shrink: 0;
+  }
+
+  .product-plan-block__image {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+  }
+
+  .product-plan-block__image--placeholder {
+    background: #f2f7ee;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 4px;
+    width: 100%;
+    height: 100%;
+  }
+
+  /* Description */
+  .product-plan-block__description {
+    width: 100%;
+    font-size: 0.85rem;
+    line-height: 1.55;
+    color: #333;
+    text-align: center;
+    border: 2px solid #b5d49b;
+    border-radius: 6px;
+    padding: 10px 12px;
+  }
+
+  .product-plan-block__description strong,
+  .product-plan-block__description b {
+    font-weight: 700;
+    color: #1a5c08;
+  }
+
+  /* Calendar image */
+  .product-plan-block__calendar {
+    margin-top: auto;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+  }
+
+  .product-plan-block__calendar-img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+  }
+</style>

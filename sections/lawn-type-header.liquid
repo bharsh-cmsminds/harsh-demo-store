@@ -1,0 +1,97 @@
+{% comment %}
+  Section: lawn-type-header.liquid
+  Displays the hero header for a lawn type page (e.g. "Tall Fescue Lawn Care Products")
+{% endcomment %}
+
+<div class="lawn-type-header" style="{% if section.settings.hero_image != blank %}background-image: url('{{ section.settings.hero_image | img_url: '2000x' }}');{% endif %}">
+  <div class="lawn-type-header__overlay"></div>
+  <div class="lawn-type-header__content">
+    <h1 class="lawn-type-header__title">{{ section.settings.lawn_type_name }}</h1>
+    {% if section.settings.hero_heading != blank %}
+      <p class="lawn-type-header__subtitle">{{ section.settings.hero_heading }}</p>
+    {% endif %}
+  </div>
+</div>
+
+<style>
+  .lawn-type-header {
+    position: relative;
+    min-height: 260px;
+    background-size: cover;
+    background-position: center;
+    background-color: #2d5a1b;
+    display: flex;
+    align-items: flex-end;
+    padding: 0;
+    overflow: hidden;
+  }
+
+  .lawn-type-header__overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, rgba(0,0,0,0.15) 0%, rgba(0,0,0,0.55) 100%);
+  }
+
+  .lawn-type-header__content {
+    position: relative;
+    z-index: 1;
+    padding: 40px 60px;
+    text-align: center;
+    width: 100%;
+  }
+
+  .lawn-type-header__title {
+    font-size: clamp(2.2rem, 5vw, 4rem);
+    font-weight: 900;
+    color: #fff;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin: 0 0 8px;
+    text-shadow: 0 2px 12px rgba(0,0,0,0.35);
+  }
+
+  .lawn-type-header__subtitle {
+    font-size: clamp(1rem, 2vw, 1.3rem);
+    color: rgba(255,255,255,0.9);
+    margin: 0;
+    font-weight: 400;
+    text-shadow: 0 1px 6px rgba(0,0,0,0.3);
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Lawn Type Header",
+  "tag": "section",
+  "class": "section-lawn-type-header",
+  "settings": [
+    {
+      "type": "text",
+      "id": "lawn_type_name",
+      "label": "Lawn Type Name",
+      "default": "Tall Fescue",
+      "info": "Displayed as the main heading (e.g. Tall Fescue, Bermuda, Zoysia)"
+    },
+    {
+      "type": "text",
+      "id": "hero_heading",
+      "label": "Subheading",
+      "default": "Lawn Care Products"
+    },
+    {
+      "type": "image_picker",
+      "id": "hero_image",
+      "label": "Hero Background Image"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Lawn Type Header",
+      "settings": {
+        "lawn_type_name": "Tall Fescue",
+        "hero_heading": "Lawn Care Products"
+      }
+    }
+  ]
+}
+{% endschema %}
